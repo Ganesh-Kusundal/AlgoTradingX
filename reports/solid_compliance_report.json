@@ -1,0 +1,761 @@
+{
+  "timestamp": "/Users/apple/Downloads/AlgoTrading",
+  "overall_score": 78.0,
+  "scores": {
+    "single_responsibility": 0,
+    "open_closed": 100,
+    "liskov_substitution": 100,
+    "interface_segregation": 90,
+    "dependency_inversion": 100
+  },
+  "violations": {
+    "single_responsibility": [
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/app/trading_app.py",
+        "class": "TradingApplication",
+        "responsibilities": [
+          "data_access",
+          "business_logic",
+          "validation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 19,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/adapters/storage/file_storage_adapter.py",
+        "class": "FileStorageAdapter",
+        "responsibilities": [
+          "data_access",
+          "business_logic",
+          "configuration",
+          "other"
+        ],
+        "method_count": 5,
+        "severity": "high"
+      },
+      {
+        "type": "mixed_concerns",
+        "file": "src/adapters/storage/file_storage_adapter.py",
+        "class": "FileStorageAdapter",
+        "concerns": [
+          "business_logic",
+          "infrastructure"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/adapters/persistence/duckdb_portfolio_repository.py",
+        "class": "DuckDBPortfolioRepository",
+        "responsibilities": [
+          "data_access",
+          "business_logic",
+          "configuration",
+          "other"
+        ],
+        "method_count": 13,
+        "severity": "high"
+      },
+      {
+        "type": "mixed_concerns",
+        "file": "src/adapters/persistence/duckdb_portfolio_repository.py",
+        "class": "DuckDBPortfolioRepository",
+        "concerns": [
+          "business_logic",
+          "infrastructure"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/adapters/external/email_notification_service.py",
+        "class": "EmailNotificationService",
+        "responsibilities": [
+          "data_access",
+          "presentation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 15,
+        "severity": "high"
+      },
+      {
+        "type": "mixed_concerns",
+        "file": "src/adapters/data/traderv2_cache_adapter.py",
+        "class": "TraderV2CacheAdapter",
+        "concerns": [
+          "business_logic",
+          "infrastructure"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/adapters/data/hive_market_data_adapter.py",
+        "class": "HiveMarketDataAdapter",
+        "responsibilities": [
+          "data_access",
+          "validation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 25,
+        "severity": "high"
+      },
+      {
+        "type": "mixed_concerns",
+        "file": "src/adapters/data/hive_market_data_adapter.py",
+        "class": "HiveMarketDataAdapter",
+        "concerns": [
+          "business_logic",
+          "infrastructure"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/adapters/data/duckdb_adapter.py",
+        "class": "DuckDBMarketDataAdapter",
+        "responsibilities": [
+          "data_access",
+          "validation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 10,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/adapters/presentation/dashboard_presenter.py",
+        "class": "DashboardPresenter",
+        "responsibilities": [
+          "data_access",
+          "presentation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 15,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/adapters/presentation/backtest_presenter.py",
+        "class": "BacktestPresenter",
+        "responsibilities": [
+          "business_logic",
+          "presentation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 11,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/adapters/presentation/clean_cli_adapter.py",
+        "class": "CleanCLIAdapter",
+        "responsibilities": [
+          "data_access",
+          "business_logic",
+          "configuration",
+          "other"
+        ],
+        "method_count": 9,
+        "severity": "high"
+      },
+      {
+        "type": "mixed_concerns",
+        "file": "src/application/ports/portfolio_repository.py",
+        "class": "PortfolioRepository",
+        "concerns": [
+          "business_logic",
+          "infrastructure"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "mixed_concerns",
+        "file": "src/application/ports/storage_port.py",
+        "class": "StoragePort",
+        "concerns": [
+          "business_logic",
+          "infrastructure"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/application/services/event_driven_backtester.py",
+        "class": "EventDrivenBacktester",
+        "responsibilities": [
+          "data_access",
+          "business_logic",
+          "validation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 8,
+        "severity": "high"
+      },
+      {
+        "type": "mixed_concerns",
+        "file": "src/application/services/event_driven_backtester.py",
+        "class": "EventDrivenBacktester",
+        "concerns": [
+          "business_logic",
+          "infrastructure"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/application/services/market_data_service.py",
+        "class": "MarketDataService",
+        "responsibilities": [
+          "data_access",
+          "validation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 15,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/application/services/history.py",
+        "class": "StrategyHistory",
+        "responsibilities": [
+          "data_access",
+          "configuration",
+          "logging",
+          "other"
+        ],
+        "method_count": 5,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/application/services/components/market_simulator.py",
+        "class": "MarketSimulator",
+        "responsibilities": [
+          "data_access",
+          "validation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 5,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/infrastructure/configuration/file_configuration_adapter.py",
+        "class": "FileConfigurationAdapter",
+        "responsibilities": [
+          "data_access",
+          "validation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 23,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/infrastructure/configuration/environment_configuration_adapter.py",
+        "class": "EnvironmentConfigurationAdapter",
+        "responsibilities": [
+          "data_access",
+          "validation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 21,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/infrastructure/configuration/composite_configuration_adapter.py",
+        "class": "CompositeConfigurationAdapter",
+        "responsibilities": [
+          "data_access",
+          "validation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 24,
+        "severity": "high"
+      },
+      {
+        "type": "mixed_concerns",
+        "file": "src/infrastructure/adapters/registry.py",
+        "class": "StrategyFactory",
+        "concerns": [
+          "business_logic",
+          "infrastructure"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/infrastructure/adapters/registry_manager.py",
+        "class": "RegistryManager",
+        "responsibilities": [
+          "data_access",
+          "configuration",
+          "logging",
+          "other"
+        ],
+        "method_count": 18,
+        "severity": "high"
+      },
+      {
+        "type": "mixed_concerns",
+        "file": "src/infrastructure/adapters/registry_manager.py",
+        "class": "RegistryManager",
+        "concerns": [
+          "business_logic",
+          "infrastructure"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/infrastructure/adapters/snapshot_manager.py",
+        "class": "DeterministicSnapshot",
+        "responsibilities": [
+          "data_access",
+          "business_logic",
+          "validation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 7,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/domain/services/market_data/scanner_app.py",
+        "class": "ScannerApplication",
+        "responsibilities": [
+          "data_access",
+          "business_logic",
+          "configuration",
+          "other"
+        ],
+        "method_count": 13,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/domain/services/market_data/support_resistance_scanner.py",
+        "class": "SupportResistanceScanner",
+        "responsibilities": [
+          "business_logic",
+          "validation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 12,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/domain/services/market_data/volume_spike_scanner.py",
+        "class": "VolumeSpikeScanner",
+        "responsibilities": [
+          "business_logic",
+          "validation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 9,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/domain/services/market_data/market_data_rules.py",
+        "class": "MarketDataRules",
+        "responsibilities": [
+          "business_logic",
+          "presentation",
+          "validation",
+          "other"
+        ],
+        "method_count": 9,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/domain/services/market_data/volume_spike_scanner_hive.py",
+        "class": "VolumeSpikeScanner",
+        "responsibilities": [
+          "data_access",
+          "business_logic",
+          "configuration",
+          "other"
+        ],
+        "method_count": 9,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/domain/services/market_data/modernized_support_resistance_scanner.py",
+        "class": "SupportResistanceScanner",
+        "responsibilities": [
+          "data_access",
+          "business_logic",
+          "validation",
+          "configuration",
+          "other"
+        ],
+        "method_count": 9,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/domain/services/trading/strategy_framework.py",
+        "class": "StrategyFramework",
+        "responsibilities": [
+          "validation",
+          "configuration",
+          "logging",
+          "other"
+        ],
+        "method_count": 4,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/domain/services/risk/risk_integration.py",
+        "class": "RiskAwarePortfolio",
+        "responsibilities": [
+          "data_access",
+          "business_logic",
+          "configuration",
+          "other"
+        ],
+        "method_count": 7,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/domain/entities/portfolio/position.py",
+        "class": "Position",
+        "responsibilities": [
+          "data_access",
+          "business_logic",
+          "validation",
+          "other"
+        ],
+        "method_count": 12,
+        "severity": "high"
+      },
+      {
+        "type": "multiple_responsibilities",
+        "file": "src/domain/entities/risk/risk_limits.py",
+        "class": "RiskLimits",
+        "responsibilities": [
+          "data_access",
+          "business_logic",
+          "validation",
+          "other"
+        ],
+        "method_count": 17,
+        "severity": "high"
+      }
+    ],
+    "open_closed": [],
+    "liskov_substitution": [],
+    "interface_segregation": [
+      {
+        "type": "long_parameter_list",
+        "file": "src/presentation/cli/cli.py",
+        "function": "backtest",
+        "parameters": 6,
+        "severity": "medium"
+      }
+    ],
+    "dependency_inversion": []
+  },
+  "metrics": {
+    "total_files": 135,
+    "total_classes": 125,
+    "total_methods": 814,
+    "large_classes": [],
+    "god_classes": [],
+    "long_methods": [],
+    "duplicate_code": []
+  },
+  "recommendations": [
+    "Break down classes with multiple responsibilities into focused components",
+    "Separate business logic from infrastructure concerns",
+    "Split large interfaces into smaller, focused ones",
+    "Remove unused methods from interfaces"
+  ],
+  "priority_fixes": [
+    {
+      "type": "srp_violation",
+      "file": "src/app/trading_app.py",
+      "class": "TradingApplication",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/adapters/storage/file_storage_adapter.py",
+      "class": "FileStorageAdapter",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/adapters/storage/file_storage_adapter.py",
+      "class": "FileStorageAdapter",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/adapters/persistence/duckdb_portfolio_repository.py",
+      "class": "DuckDBPortfolioRepository",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/adapters/persistence/duckdb_portfolio_repository.py",
+      "class": "DuckDBPortfolioRepository",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/adapters/external/email_notification_service.py",
+      "class": "EmailNotificationService",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/adapters/data/traderv2_cache_adapter.py",
+      "class": "TraderV2CacheAdapter",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/adapters/data/hive_market_data_adapter.py",
+      "class": "HiveMarketDataAdapter",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/adapters/data/hive_market_data_adapter.py",
+      "class": "HiveMarketDataAdapter",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/adapters/data/duckdb_adapter.py",
+      "class": "DuckDBMarketDataAdapter",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/adapters/presentation/dashboard_presenter.py",
+      "class": "DashboardPresenter",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/adapters/presentation/backtest_presenter.py",
+      "class": "BacktestPresenter",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/adapters/presentation/clean_cli_adapter.py",
+      "class": "CleanCLIAdapter",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/application/ports/portfolio_repository.py",
+      "class": "PortfolioRepository",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/application/ports/storage_port.py",
+      "class": "StoragePort",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/application/services/event_driven_backtester.py",
+      "class": "EventDrivenBacktester",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/application/services/event_driven_backtester.py",
+      "class": "EventDrivenBacktester",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/application/services/market_data_service.py",
+      "class": "MarketDataService",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/application/services/history.py",
+      "class": "StrategyHistory",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/application/services/components/market_simulator.py",
+      "class": "MarketSimulator",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/infrastructure/configuration/file_configuration_adapter.py",
+      "class": "FileConfigurationAdapter",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/infrastructure/configuration/environment_configuration_adapter.py",
+      "class": "EnvironmentConfigurationAdapter",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/infrastructure/configuration/composite_configuration_adapter.py",
+      "class": "CompositeConfigurationAdapter",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/infrastructure/adapters/registry.py",
+      "class": "StrategyFactory",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/infrastructure/adapters/registry_manager.py",
+      "class": "RegistryManager",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/infrastructure/adapters/registry_manager.py",
+      "class": "RegistryManager",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/infrastructure/adapters/snapshot_manager.py",
+      "class": "DeterministicSnapshot",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/domain/services/market_data/scanner_app.py",
+      "class": "ScannerApplication",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/domain/services/market_data/support_resistance_scanner.py",
+      "class": "SupportResistanceScanner",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/domain/services/market_data/volume_spike_scanner.py",
+      "class": "VolumeSpikeScanner",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/domain/services/market_data/market_data_rules.py",
+      "class": "MarketDataRules",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/domain/services/market_data/volume_spike_scanner_hive.py",
+      "class": "VolumeSpikeScanner",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/domain/services/market_data/modernized_support_resistance_scanner.py",
+      "class": "SupportResistanceScanner",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/domain/services/trading/strategy_framework.py",
+      "class": "StrategyFramework",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/domain/services/risk/risk_integration.py",
+      "class": "RiskAwarePortfolio",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/domain/entities/portfolio/position.py",
+      "class": "Position",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    },
+    {
+      "type": "srp_violation",
+      "file": "src/domain/entities/risk/risk_limits.py",
+      "class": "RiskLimits",
+      "priority": "high",
+      "action": "Separate responsibilities"
+    }
+  ]
+}

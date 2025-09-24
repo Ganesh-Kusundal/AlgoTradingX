@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11"]
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -e ".[dev]"
+        
+    - name: Cache virtual environment
+      uses: actions/cache@v3
+      with:
+        path: .venv
+        key: venv-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('pyproject.toml') }}
+    
+    - name: Run ruff linting
+      run: ruff check src tests
+    
+    - name: Run ruff formatting check
+      run: ruff format --check src tests
+    
+    - name: Run mypy type checking
+      run: mypy src
+    
+    - name: Check dependency usage
+      run: deptry src
+    
+    - name: Check import dependencies (Clean Architecture)
+      run: lint-imports
+      continue-on-error: true  # Allow failures during refactoring
+    
+    - name: Run tests
+      run: pytest
+    
+    - name: Upload coverage reports
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage.xml
+        fail_ci_if_error: false

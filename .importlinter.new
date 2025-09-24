@@ -1,0 +1,25 @@
+[importlinter]
+root_package = src
+
+[importlinter:contract:1]
+name = Domain cannot import infrastructure
+type = forbidden
+source_modules = 
+    src.domain
+forbidden_modules = 
+    src.infrastructure
+
+[importlinter:contract:2]
+name = Application depends on domain only
+type = layers
+layers = 
+    src.application
+    src.domain
+
+[importlinter:contract:3]
+name = Dependency direction
+type = dependencychecker
+modules = 
+    src.presentation
+    src.application
+    src.domain

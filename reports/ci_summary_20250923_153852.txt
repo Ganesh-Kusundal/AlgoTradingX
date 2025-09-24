@@ -1,0 +1,49 @@
+
+COMPREHENSIVE CI TEST REPORT
+============================
+Timestamp: 2025-09-23T15:38:48.497754
+
+OVERALL SUMMARY
+---------------
+Status: FAILED
+Total Tests: 0
+Passed: 0
+Failed: 0
+Success Rate: 0.0%
+
+Categories: 0/5 passed
+Category Success Rate: 0.0%
+
+TEST CATEGORIES
+---------------
+
+UNIT:
+  Status: failed
+  Tests: 0 (Passed: 0, Failed: 0)
+  Execution Time: 0.80s
+
+INTEGRATION:
+  Status: failed
+  Tests: 0 (Passed: 0, Failed: 0)
+  Execution Time: 0.76s
+
+E2E:
+  Status: failed
+  Tests: 0 (Passed: 0, Failed: 0)
+  Execution Time: 0.77s
+
+CONTRACTS:
+  Status: failed
+  Tests: 0 (Passed: 0, Failed: 0)
+  Execution Time: 0.84s
+
+ARCHITECTURE:
+  Status: failed
+  Tests: 0 (Passed: 0, Failed: 0)
+  Execution Time: 0.77s
+
+COVERAGE REPORT
+---------------
+Overall Coverage: 16.5%
+Lines Covered: 611/3696
+Files Covered: 17/54

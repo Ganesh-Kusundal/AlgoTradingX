@@ -1,0 +1,30 @@
+{
+  "timestamp": "2025-09-23T12:46:02.397033",
+  "files_removed": [
+    "demos/demo_centralized_db.py",
+    "src/domain/services/trading/ma_crossover_unified.py",
+    "src/domain/entities/portfolio/production_portfolio.py",
+    "src/infrastructure/adapters/clean_unified_engine.py"
+  ],
+  "directories_cleaned": [
+    "scripts/ (2 files)"
+  ],
+  "backups_created": [
+    "/Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/legacy_demos/demos/demo_centralized_db.py",
+    "/Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/duplicate_strategies/src/domain/services/trading/ma_crossover_unified.py",
+    "/Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/scripts_cleanup/scripts/cli.py",
+    "/Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/scripts_cleanup/scripts/main.py",
+    "/Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/duplicate_portfolios/src/domain/entities/portfolio/production_portfolio.py",
+    "/Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/duplicate_event_engines/src/infrastructure/adapters/clean_unified_engine.py"
+  ],
+  "errors": [
+    "Failed to remove docs/development/archive/: [Errno 21] Is a directory: '/Users/apple/Downloads/AlgoTrading/docs/development/archive'"
+  ],
+  "summary": {
+    "files_removed_count": 4,
+    "directories_cleaned_count": 1,
+    "backups_created_count": 6,
+    "errors_count": 1,
+    "cleanup_log_entries": 6
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "timestamp": "2025-09-23T12:59:49.182510",
+  "refactored_classes": [
+    {
+      "original_file": "src/infrastructure/adapters/unified_engine.py",
+      "class_name": "UnifiedEngine",
+      "created_files": [
+        "src/infrastructure/adapters/datamanager.py",
+        "src/infrastructure/adapters/strategyexecutor.py",
+        "src/infrastructure/adapters/portfoliomanager.py",
+        "src/infrastructure/adapters/performancetracker.py",
+        "src/infrastructure/adapters/configurationmanager.py"
+      ],
+      "backup_created": "/Users/apple/Downloads/AlgoTrading/archive/refactoring_backup/src/infrastructure/adapters/unified_engine.py"
+    }
+  ],
+  "created_files": [],
+  "backups_created": [],
+  "errors": []
+}

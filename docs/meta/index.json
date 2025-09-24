@@ -1,0 +1,159 @@
+{
+  "project": "AlgoTrading",
+  "version": "1.0.0",
+  "created_utc": "2024-12-19T10:00:00Z",
+  "updated_utc": "2024-12-19T10:00:00Z",
+  "contexts": [
+    {
+      "name": "solid-ddd-refactoring",
+      "owner": "AI Assistant",
+      "status": "active",
+      "updated_utc": "2024-12-19T10:00:00Z",
+      "docs": [
+        "spec.md",
+        "design.md",
+        "tasks.md",
+        "steering_notes.md",
+        "traceability.md",
+        "traceability.json",
+        "test_plan.md"
+      ],
+      "description": "SOLID principles and Domain-Driven Design refactoring for AlgoTrading system"
+    },
+    {
+      "name": "algo-trading-data-integration",
+      "owner": "System",
+      "status": "completed",
+      "updated_utc": "2024-12-15T08:00:00Z",
+      "docs": [],
+      "description": "Data integration and processing pipeline"
+    },
+    {
+      "name": "algo-trading-system-v2",
+      "owner": "System",
+      "status": "active",
+      "updated_utc": "2024-12-18T14:30:00Z",
+      "docs": [],
+      "description": "Version 2 of the algorithmic trading system"
+    },
+    {
+      "name": "audit_duckdb_single_instance",
+      "owner": "System",
+      "status": "completed",
+      "updated_utc": "2024-12-10T16:45:00Z",
+      "docs": [
+        "design.md",
+        "spec.md",
+        "steering_notes.md",
+        "tasks.md",
+        "test_plan.md",
+        "traceability.md"
+      ],
+      "description": "Audit and optimization of DuckDB single instance implementation"
+    },
+    {
+      "name": "db-optimization",
+      "owner": "System",
+      "status": "completed",
+      "updated_utc": "2024-12-12T11:20:00Z",
+      "docs": [
+        "design.md",
+        "diff_review_t03.md",
+        "diff_review.md",
+        "spec.md",
+        "steering_notes.md",
+        "tasks.md",
+        "test_plan.md",
+        "traceability.md"
+      ],
+      "description": "Database optimization and performance improvements"
+    },
+    {
+      "name": "duckdb_integration",
+      "owner": "System",
+      "status": "completed",
+      "updated_utc": "2024-12-08T09:15:00Z",
+      "docs": [
+        "COMMIT_MESSAGE.md",
+        "DESIGN.md",
+        "DIFF_REVIEW.md",
+        "SPEC.md",
+        "STEERING_NOTES.md",
+        "TASKS.md",
+        "test_plan.md",
+        "TRACEABILITY.md"
+      ],
+      "description": "DuckDB integration for high-performance analytics"
+    },
+    {
+      "name": "enable_parquet_support",
+      "owner": "System",
+      "status": "completed",
+      "updated_utc": "2024-12-05T13:30:00Z",
+      "docs": [
+        "design.md",
+        "spec.md",
+        "tasks.md"
+      ],
+      "description": "Enable Parquet file format support for data processing"
+    },
+    {
+      "name": "hive-partitioning",
+      "owner": "System",
+      "status": "completed",
+      "updated_utc": "2024-12-03T15:45:00Z",
+      "docs": [
+        "design.md",
+        "spec.md",
+        "steering_notes.md",
+        "tasks.md",
+        "traceability.md"
+      ],
+      "description": "Hive-style partitioning for large datasets"
+    },
+    {
+      "name": "scanr-framework",
+      "owner": "System",
+      "status": "active",
+      "updated_utc": "2024-12-16T10:20:00Z",
+      "docs": [
+        "design.md",
+        "diff_review.md",
+        "steering_notes.md",
+        "tasks.md",
+        "test_plan.md"
+      ],
+      "description": "Scanner framework for market analysis and trading signals"
+    },
+    {
+      "name": "single_duckdb",
+      "owner": "System",
+      "status": "completed",
+      "updated_utc": "2024-12-01T12:00:00Z",
+      "docs": [
+        "design.md",
+        "spec.md",
+        "steering_notes.md",
+        "tasks.md",
+        "test_plan.md",
+        "traceability.md"
+      ],
+      "description": "Single DuckDB instance implementation"
+    },
+    {
+      "name": "trading_system",
+      "owner": "System",
+      "status": "active",
+      "updated_utc": "2024-12-17T14:15:00Z",
+      "docs": [
+        "design.md",
+        "diff_review.md",
+        "spec.md",
+        "steering_notes.md",
+        "tasks.md",
+        "traceability.md"
+      ],
+      "description": "Core trading system implementation"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "timestamp": "2025-09-23T13:08:21.571129",
+  "files_fixed": [
+    "src/infrastructure/adapters/configurationmanager.py",
+    "src/infrastructure/adapters/datamanager.py",
+    "src/infrastructure/adapters/strategyexecutor.py",
+    "src/infrastructure/adapters/portfoliomanager.py",
+    "src/infrastructure/adapters/performancetracker.py"
+  ],
+  "errors_fixed": [
+    "duplicate_init",
+    "missing_imports",
+    "indentation",
+    "duplicate_init",
+    "missing_imports",
+    "indentation",
+    "duplicate_init",
+    "missing_imports",
+    "indentation",
+    "duplicate_init",
+    "missing_imports",
+    "indentation",
+    "duplicate_init",
+    "missing_imports",
+    "indentation"
+  ],
+  "backups_created": [
+    "/Users/apple/Downloads/AlgoTrading/archive/syntax_fix_backup/src/infrastructure/adapters/configurationmanager.py",
+    "/Users/apple/Downloads/AlgoTrading/archive/syntax_fix_backup/src/infrastructure/adapters/datamanager.py",
+    "/Users/apple/Downloads/AlgoTrading/archive/syntax_fix_backup/src/infrastructure/adapters/strategyexecutor.py",
+    "/Users/apple/Downloads/AlgoTrading/archive/syntax_fix_backup/src/infrastructure/adapters/portfoliomanager.py",
+    "/Users/apple/Downloads/AlgoTrading/archive/syntax_fix_backup/src/infrastructure/adapters/performancetracker.py"
+  ],
+  "errors": []
+}

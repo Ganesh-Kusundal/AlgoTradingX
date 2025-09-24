@@ -1,0 +1,176 @@
+================================================================================
+STRATEGY MIGRATION ANALYSIS REPORT
+================================================================================
+
+📊 SUMMARY:
+   • Total strategy files: 30
+   • Files needing migration: 26
+   • Files already using BaseStrategy: 4
+   • Analysis issues: 6
+
+🔍 INTERFACE USAGE:
+   • Strategy: 10 files
+   • BaseStrategy: 4 files
+   • Unknown: 16 files
+
+🚨 FILES REQUIRING MIGRATION:
+   📁 src/strategies/ma_crossover_strategy.py
+      Current interface: Strategy
+      Strategy classes: SimpleMACrossoverStrategy
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/strategies/mean_reversion_strategy.py
+      Current interface: Strategy
+      Strategy classes: MeanReversionStrategy
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/strategies/rsi_strategy.py
+      Current interface: Strategy
+      Strategy classes: RSIStrategy
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/strategies/simple_ma.py
+      Current interface: Strategy
+      Strategy classes: SimpleMAStrategy
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/strategies/ma_crossover_strategy.py
+      Current interface: Strategy
+      Strategy classes: SimpleMACrossoverStrategy
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/strategies/mean_reversion_strategy.py
+      Current interface: Strategy
+      Strategy classes: MeanReversionStrategy
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/strategies/rsi_strategy.py
+      Current interface: Strategy
+      Strategy classes: RSIStrategy
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/strategies/simple_ma.py
+      Current interface: Strategy
+      Strategy classes: SimpleMAStrategy
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/core/strategy_base.py
+      Current interface: Unknown
+      Strategy classes: StrategyContext, BaseStrategyProtocol, BaseStrategy, StrategyFactory
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/core/ml_selector.py
+      Current interface: Unknown
+      Strategy classes: MLStrategySelector
+      Migration complexity: MEDIUM (some refactoring needed)
+
+   📁 src/core/registry.py
+      Current interface: Unknown
+      Strategy classes: StrategyFactory
+      Migration complexity: MEDIUM (some refactoring needed)
+
+   📁 src/core/strategy.py
+      Current interface: Strategy
+      Strategy classes: Strategy
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/core/strategy_integration.py
+      Current interface: Unknown
+      Strategy classes: StrategyIntegrator, MovingAverageCrossoverIntegrator
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/core/strategy_framework.py
+      Current interface: Unknown
+      Strategy classes: StrategyFramework
+      Migration complexity: MEDIUM (some refactoring needed)
+
+   📁 src/core/exceptions.py
+      Current interface: Unknown
+      Strategy classes: StrategyError, SignalGenerationError, InvalidStrategyConfigError
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/core/strategy_manager.py
+      Current interface: Unknown
+      Strategy classes: StrategyManager
+      Migration complexity: MEDIUM (some refactoring needed)
+
+   📁 src/core/history.py
+      Current interface: Unknown
+      Strategy classes: StrategyHistory
+      Migration complexity: MEDIUM (some refactoring needed)
+
+   📁 src/core/strategy_base.py
+      Current interface: Unknown
+      Strategy classes: StrategyContext, BaseStrategyProtocol, BaseStrategy, StrategyFactory
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/core/ml_selector.py
+      Current interface: Unknown
+      Strategy classes: MLStrategySelector
+      Migration complexity: MEDIUM (some refactoring needed)
+
+   📁 src/core/registry.py
+      Current interface: Unknown
+      Strategy classes: StrategyFactory
+      Migration complexity: MEDIUM (some refactoring needed)
+
+   📁 src/core/strategy.py
+      Current interface: Strategy
+      Strategy classes: Strategy
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/core/strategy_integration.py
+      Current interface: Unknown
+      Strategy classes: StrategyIntegrator, MovingAverageCrossoverIntegrator
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/core/strategy_framework.py
+      Current interface: Unknown
+      Strategy classes: StrategyFramework
+      Migration complexity: MEDIUM (some refactoring needed)
+
+   📁 src/core/exceptions.py
+      Current interface: Unknown
+      Strategy classes: StrategyError, SignalGenerationError, InvalidStrategyConfigError
+      Migration complexity: HIGH (significant restructuring required)
+
+   📁 src/core/strategy_manager.py
+      Current interface: Unknown
+      Strategy classes: StrategyManager
+      Migration complexity: MEDIUM (some refactoring needed)
+
+   📁 src/core/history.py
+      Current interface: Unknown
+      Strategy classes: StrategyHistory
+      Migration complexity: MEDIUM (some refactoring needed)
+
+✅ FILES ALREADY USING UNIFIED INTERFACE:
+   📁 src/strategies/ma_crossover_unified.py
+      Strategy classes: MACrossoverStrategy
+   📁 src/strategies/ma_crossover_unified.py
+      Strategy classes: MACrossoverStrategy
+   📁 src/core/unified_strategy_interface.py
+      Strategy classes: StrategyContext, StrategyProtocol, BaseStrategy, MACrossoverStrategy
+   📁 src/core/unified_strategy_interface.py
+      Strategy classes: StrategyContext, StrategyProtocol, BaseStrategy, MACrossoverStrategy
+
+⚠️  ANALYSIS ISSUES:
+   📁 src/core/event_driven_backtester.py
+      Error: f-string: expecting '}' (<unknown>, line 124)
+   📁 src/core/live_strategy_integrator.py
+      Error: unindent does not match any outer indentation level (<unknown>, line 21)
+   📁 src/core/market_data_streamer.py
+      Error: f-string: expecting '}' (<unknown>, line 108)
+   📁 src/core/event_driven_backtester.py
+      Error: f-string: expecting '}' (<unknown>, line 124)
+   📁 src/core/live_strategy_integrator.py
+      Error: unindent does not match any outer indentation level (<unknown>, line 21)
+   📁 src/core/market_data_streamer.py
+      Error: f-string: expecting '}' (<unknown>, line 108)
+
+📋 MIGRATION RECOMMENDATIONS:
+   1. Start with SIMPLE strategies (low complexity)
+   2. Test each migration thoroughly with real data
+   3. Maintain backward compatibility during transition
+   4. Update tests to use unified interface
+   5. Remove deprecated interface files once migration complete

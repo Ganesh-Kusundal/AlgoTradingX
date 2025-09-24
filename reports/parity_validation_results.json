@@ -1,0 +1,121 @@
+{
+  "timestamp": "2025-09-24T10:12:52.705030",
+  "test_data_bars": 6,
+  "tests": {
+    "signal_parity": {
+      "test": "signal_parity",
+      "passed": true,
+      "signal_counts": {
+        "BACKTEST": 4,
+        "PAPER": 4,
+        "LIVE": 4
+      },
+      "issues": [],
+      "expected_signals": 3,
+      "details": {
+        "BACKTEST": {
+          "signals": 4,
+          "signal_types": [
+            "BUY",
+            "SELL",
+            "SELL",
+            "BUY"
+          ]
+        },
+        "PAPER": {
+          "signals": 4,
+          "signal_types": [
+            "BUY",
+            "SELL",
+            "SELL",
+            "BUY"
+          ]
+        },
+        "LIVE": {
+          "signals": 4,
+          "signal_types": [
+            "BUY",
+            "SELL",
+            "SELL",
+            "BUY"
+          ]
+        }
+      }
+    },
+    "state_consistency": {
+      "test": "state_consistency",
+      "passed": true,
+      "issues": [],
+      "state_keys": [
+        "bar_1",
+        "bar_2",
+        "bar_3",
+        "bar_4",
+        "bar_5",
+        "bar_6"
+      ],
+      "details": {
+        "BACKTEST": 6,
+        "PAPER": 6,
+        "LIVE": 6
+      }
+    },
+    "deterministic_behavior": {
+      "test": "deterministic_behavior",
+      "passed": true,
+      "issues": [],
+      "runs": 3,
+      "details": [
+        {
+          "run_id": 0,
+          "signal_count": 4,
+          "signal_types": [
+            "BUY",
+            "SELL",
+            "SELL",
+            "BUY"
+          ],
+          "state_hash": -4859420885605867175
+        },
+        {
+          "run_id": 1,
+          "signal_count": 4,
+          "signal_types": [
+            "BUY",
+            "SELL",
+            "SELL",
+            "BUY"
+          ],
+          "state_hash": -4859420885605867175
+        },
+        {
+          "run_id": 2,
+          "signal_count": 4,
+          "signal_types": [
+            "BUY",
+            "SELL",
+            "SELL",
+            "BUY"
+          ],
+          "state_hash": -4859420885605867175
+        }
+      ]
+    },
+    "context_isolation": {
+      "test": "context_isolation",
+      "passed": true,
+      "issues": [],
+      "modes_tested": [
+        "BACKTEST",
+        "PAPER",
+        "LIVE"
+      ]
+    }
+  },
+  "summary": {
+    "all_passed": true,
+    "total_tests": 4,
+    "passed_tests": 4,
+    "failed_tests": 0
+  }
+}

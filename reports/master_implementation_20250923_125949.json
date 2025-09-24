@@ -1,0 +1,114 @@
+{
+  "timestamp": "2025-09-23T12:59:47.944307",
+  "phases": {
+    "phase1_ci_infrastructure": {
+      "name": "CI Infrastructure",
+      "status": "completed",
+      "duration": 1.9073486328125e-05,
+      "details": {
+        "status": "completed",
+        "tools_executed": [
+          "test_runner.py",
+          "pytest.ini",
+          "coverage.ini",
+          "run_all_tests.sh",
+          "generate_reports.py"
+        ],
+        "errors": [],
+        "metrics": {
+          "files_created": 5
+        }
+      }
+    },
+    "phase2_file_cleanup": {
+      "name": "File Cleanup & Deduplication",
+      "status": "completed",
+      "duration": 1.5020370483398438e-05,
+      "details": {
+        "status": "completed",
+        "tools_executed": [
+          "cleanup_duplicates.py"
+        ],
+        "errors": [],
+        "metrics": {
+          "files_removed": 4,
+          "directories_cleaned": 1
+        }
+      }
+    },
+    "phase3_solid_compliance": {
+      "name": "SOLID Principles Compliance",
+      "status": "partial",
+      "duration": 1.261979103088379,
+      "details": {
+        "status": "partial",
+        "tools_executed": [
+          "refactor_god_classes.py"
+        ],
+        "errors": [
+          "SOLID analyzer failed: 2025-09-23 12:59:47,982 - __main__ - INFO - \ud83d\udd0d Analyzing SOLID principles compliance...\n2025-09-23 12:59:47,982 - __main__ - INFO - \ud83d\udccb Analyzing Single Responsibility Principle...\n2025-09-23 12:59:48,057 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/simulator.py: invalid syntax (<unknown>, line 2)\n2025-09-23 12:59:48,057 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/live_strategy_integrator.py: unindent does not match any outer indentation level (<unknown>, line 21)\n2025-09-23 12:59:48,068 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/database/duckdb_data_handler.py: invalid syntax (<unknown>, line 45)\n2025-09-23 12:59:48,124 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/external/market_data_streamer.py: invalid syntax (<unknown>, line 42)\n2025-09-23 12:59:48,127 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/events/event_engine.py: invalid syntax (<unknown>, line 423)\n2025-09-23 12:59:48,183 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/market_data/scanners.py: invalid syntax (<unknown>, line 4)\n2025-09-23 12:59:48,195 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/trading/strategy_integration.py: invalid syntax (<unknown>, line 150)\n2025-09-23 12:59:48,290 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/simulator.py: invalid syntax (<unknown>, line 2)\n2025-09-23 12:59:48,290 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/live_strategy_integrator.py: unindent does not match any outer indentation level (<unknown>, line 21)\n2025-09-23 12:59:48,300 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/database/duckdb_data_handler.py: invalid syntax (<unknown>, line 45)\n2025-09-23 12:59:48,339 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/external/market_data_streamer.py: invalid syntax (<unknown>, line 42)\n2025-09-23 12:59:48,341 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/events/event_engine.py: invalid syntax (<unknown>, line 423)\n2025-09-23 12:59:48,388 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/market_data/scanners.py: invalid syntax (<unknown>, line 4)\n2025-09-23 12:59:48,397 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/trading/strategy_integration.py: invalid syntax (<unknown>, line 150)\n2025-09-23 12:59:48,425 - __main__ - INFO - \ud83d\udd13 Analyzing Open/Closed Principle...\n2025-09-23 12:59:48,525 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/simulator.py: invalid syntax (<unknown>, line 2)\n2025-09-23 12:59:48,526 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/live_strategy_integrator.py: unindent does not match any outer indentation level (<unknown>, line 21)\n2025-09-23 12:59:48,534 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/database/duckdb_data_handler.py: invalid syntax (<unknown>, line 45)\n2025-09-23 12:59:48,572 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/external/market_data_streamer.py: invalid syntax (<unknown>, line 42)\n2025-09-23 12:59:48,574 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/events/event_engine.py: invalid syntax (<unknown>, line 423)\n2025-09-23 12:59:48,619 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/market_data/scanners.py: invalid syntax (<unknown>, line 4)\n2025-09-23 12:59:48,630 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/trading/strategy_integration.py: invalid syntax (<unknown>, line 150)\n2025-09-23 12:59:48,657 - __main__ - INFO - \ud83d\udd04 Analyzing Liskov Substitution Principle...\n2025-09-23 12:59:48,657 - __main__ - INFO - \ud83d\udd0c Analyzing Interface Segregation Principle...\n2025-09-23 12:59:48,718 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/simulator.py: invalid syntax (<unknown>, line 2)\n2025-09-23 12:59:48,719 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/live_strategy_integrator.py: unindent does not match any outer indentation level (<unknown>, line 21)\n2025-09-23 12:59:48,728 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/database/duckdb_data_handler.py: invalid syntax (<unknown>, line 45)\n2025-09-23 12:59:48,769 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/external/market_data_streamer.py: invalid syntax (<unknown>, line 42)\n2025-09-23 12:59:48,771 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/events/event_engine.py: invalid syntax (<unknown>, line 423)\n2025-09-23 12:59:48,817 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/market_data/scanners.py: invalid syntax (<unknown>, line 4)\n2025-09-23 12:59:48,828 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/trading/strategy_integration.py: invalid syntax (<unknown>, line 150)\n2025-09-23 12:59:48,856 - __main__ - INFO - \u2b06\ufe0f Analyzing Dependency Inversion Principle...\n2025-09-23 12:59:48,941 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/simulator.py: invalid syntax (<unknown>, line 2)\n2025-09-23 12:59:48,941 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/live_strategy_integrator.py: unindent does not match any outer indentation level (<unknown>, line 21)\n2025-09-23 12:59:48,954 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/database/duckdb_data_handler.py: invalid syntax (<unknown>, line 45)\n2025-09-23 12:59:49,006 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/external/market_data_streamer.py: invalid syntax (<unknown>, line 42)\n2025-09-23 12:59:49,007 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/events/event_engine.py: invalid syntax (<unknown>, line 423)\n2025-09-23 12:59:49,072 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/market_data/scanners.py: invalid syntax (<unknown>, line 4)\n2025-09-23 12:59:49,086 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/trading/strategy_integration.py: invalid syntax (<unknown>, line 150)\nTraceback (most recent call last):\n  File \"/Users/apple/Downloads/AlgoTrading/ci/solid_compliance_analyzer.py\", line 581, in <module>\n    main()\n  File \"/Users/apple/Downloads/AlgoTrading/ci/solid_compliance_analyzer.py\", line 564, in main\n    report = analyzer.analyze_solid_compliance()\n  File \"/Users/apple/Downloads/AlgoTrading/ci/solid_compliance_analyzer.py\", line 44, in analyze_solid_compliance\n    self._analyze_dependency_inversion()\n  File \"/Users/apple/Downloads/AlgoTrading/ci/solid_compliance_analyzer.py\", line 173, in _analyze_dependency_inversion\n    \"class\": dep[\"class\"],\nKeyError: 'class'\n"
+        ],
+        "metrics": {}
+      }
+    },
+    "phase4_ddd_compliance": {
+      "name": "Domain-Driven Design Compliance",
+      "status": "completed",
+      "duration": 0.02965688705444336,
+      "details": {
+        "status": "completed",
+        "tools_executed": [
+          "ddd_compliance_fixer.py"
+        ],
+        "errors": [],
+        "metrics": {}
+      }
+    },
+    "phase5_event_driven": {
+      "name": "Event-Driven Architecture Compliance",
+      "status": "completed",
+      "duration": 0.031190156936645508,
+      "details": {
+        "status": "completed",
+        "tools_executed": [
+          "event_architecture_fixer.py"
+        ],
+        "errors": [],
+        "metrics": {}
+      }
+    },
+    "phase6_code_smells": {
+      "name": "Code Smell Elimination",
+      "status": "completed",
+      "duration": 0.03049015998840332,
+      "details": {
+        "status": "completed",
+        "tools_executed": [
+          "code_smell_fixer.py"
+        ],
+        "errors": [],
+        "metrics": {}
+      }
+    },
+    "phase7_final_verification": {
+      "name": "Final Verification",
+      "status": "partial",
+      "duration": 0.548842191696167,
+      "details": {
+        "status": "partial",
+        "tools_executed": [],
+        "errors": [
+          "Architecture compliance check failed: 2025-09-23 12:59:49,336 - __main__ - INFO - \ud83c\udfd7\ufe0f Checking architecture compliance...\n2025-09-23 12:59:49,336 - __main__ - INFO - \ud83e\uddf9 Checking Clean Architecture compliance...\n2025-09-23 12:59:49,399 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/simulator.py: invalid syntax (<unknown>, line 2)\n2025-09-23 12:59:49,399 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/live_strategy_integrator.py: unindent does not match any outer indentation level (<unknown>, line 21)\n2025-09-23 12:59:49,408 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/database/duckdb_data_handler.py: invalid syntax (<unknown>, line 45)\n2025-09-23 12:59:49,422 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/adapters/portfoliomanager.py: expected an indented block (<unknown>, line 45)\n2025-09-23 12:59:49,423 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/adapters/configurationmanager.py: expected an indented block (<unknown>, line 45)\n2025-09-23 12:59:49,426 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/adapters/performancetracker.py: expected an indented block (<unknown>, line 45)\n2025-09-23 12:59:49,448 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/adapters/strategyexecutor.py: expected an indented block (<unknown>, line 45)\n2025-09-23 12:59:49,448 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/adapters/datamanager.py: expected an indented block (<unknown>, line 45)\n2025-09-23 12:59:49,450 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/external/market_data_streamer.py: invalid syntax (<unknown>, line 42)\n2025-09-23 12:59:49,451 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/events/event_engine.py: invalid syntax (<unknown>, line 423)\n2025-09-23 12:59:49,498 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/market_data/scanners.py: invalid syntax (<unknown>, line 4)\n2025-09-23 12:59:49,508 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/trading/strategy_integration.py: invalid syntax (<unknown>, line 150)\n2025-09-23 12:59:49,536 - __main__ - INFO - \ud83c\udfaf Checking DDD compliance...\n2025-09-23 12:59:49,559 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/market_data/scanners.py: invalid syntax (<unknown>, line 4)\n2025-09-23 12:59:49,565 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/trading/strategy_integration.py: invalid syntax (<unknown>, line 150)\n2025-09-23 12:59:49,579 - __main__ - INFO - \u26a1 Checking Event-Driven Architecture compliance...\n2025-09-23 12:59:49,582 - __main__ - INFO - \ud83d\udd17 Checking dependency violations...\n2025-09-23 12:59:49,643 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/simulator.py: invalid syntax (<unknown>, line 2)\n2025-09-23 12:59:49,643 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/application/services/live_strategy_integrator.py: unindent does not match any outer indentation level (<unknown>, line 21)\n2025-09-23 12:59:49,652 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/database/duckdb_data_handler.py: invalid syntax (<unknown>, line 45)\n2025-09-23 12:59:49,666 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/adapters/portfoliomanager.py: expected an indented block (<unknown>, line 45)\n2025-09-23 12:59:49,666 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/adapters/configurationmanager.py: expected an indented block (<unknown>, line 45)\n2025-09-23 12:59:49,670 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/adapters/performancetracker.py: expected an indented block (<unknown>, line 45)\n2025-09-23 12:59:49,693 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/adapters/strategyexecutor.py: expected an indented block (<unknown>, line 45)\n2025-09-23 12:59:49,693 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/adapters/datamanager.py: expected an indented block (<unknown>, line 45)\n2025-09-23 12:59:49,695 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/external/market_data_streamer.py: invalid syntax (<unknown>, line 42)\n2025-09-23 12:59:49,697 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/infrastructure/events/event_engine.py: invalid syntax (<unknown>, line 423)\n2025-09-23 12:59:49,747 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/market_data/scanners.py: invalid syntax (<unknown>, line 4)\n2025-09-23 12:59:49,758 - __main__ - WARNING - Could not analyze /Users/apple/Downloads/AlgoTrading/src/domain/services/trading/strategy_integration.py: invalid syntax (<unknown>, line 150)\n2025-09-23 12:59:49,795 - __main__ - INFO - \ud83d\udcc4 Architecture compliance report saved to /Users/apple/Downloads/AlgoTrading/reports/architecture_compliance_20250923_125949.json\n2025-09-23 12:59:49,795 - __main__ - INFO - \u2705 Architecture compliance check completed\n",
+          "Test suite failed: Traceback (most recent call last):\n  File \"/Users/apple/Downloads/AlgoTrading/ci/test_runner.py\", line 20, in <module>\n    from src.config.settings import Settings\nModuleNotFoundError: No module named 'src'\n"
+        ],
+        "metrics": {}
+      }
+    }
+  },
+  "overall_status": "completed",
+  "metrics": {
+    "total_duration": 1.9027128219604492,
+    "phases_completed": 5,
+    "total_phases": 7
+  }
+}

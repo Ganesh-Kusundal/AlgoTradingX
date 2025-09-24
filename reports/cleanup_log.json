@@ -1,0 +1,44 @@
+{
+  "timestamp": "/Users/apple/Downloads/AlgoTrading",
+  "files_removed": {
+    "scripts": [
+      "scripts/README.md",
+      "scripts/logging_config.py",
+      "scripts/setup_env.sh",
+      "scripts/quick_parity_check.sh"
+    ],
+    "archive": [
+      "archive/"
+    ],
+    "demos": [
+      "demos/README.md"
+    ],
+    "root_tests": [
+      "test_all_separation.py",
+      "test_configuration_separation.py",
+      "test_configuration_separation_simple.py",
+      "test_presentation_separation.py",
+      "test_presentation_separation_simple.py"
+    ],
+    "duplicate_strategies": [
+      "src/domain/services/trading/ma_crossover_strategy.py",
+      "src/domain/services/trading/simple_ma.py"
+    ],
+    "duplicate_portfolios": [
+      "src/domain/entities/portfolio/portfolio_separated.py"
+    ],
+    "duplicate_infrastructure": [
+      "src/infrastructure/database_manager.py"
+    ]
+  },
+  "files_consolidated": {
+    "strategy_interfaces": [
+      "src/interfaces/strategy_interface.py",
+      "src/domain/services/trading/strategy.py"
+    ],
+    "database_adapters": [],
+    "portfolio_implementations": []
+  },
+  "space_saved": 201896,
+  "errors": []
+}

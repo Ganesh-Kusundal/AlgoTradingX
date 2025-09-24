@@ -1,0 +1,51 @@
+
+COMPREHENSIVE DUPLICATE CLEANUP REPORT
+======================================
+Timestamp: 2025-09-23T12:46:02.397033
+
+SUMMARY
+-------
+Files Removed: 4
+Directories Cleaned: 1
+Backups Created: 6
+Errors: 1
+
+FILES REMOVED
+-------------
+- demos/demo_centralized_db.py
+- src/domain/services/trading/ma_crossover_unified.py
+- src/domain/entities/portfolio/production_portfolio.py
+- src/infrastructure/adapters/clean_unified_engine.py
+
+DIRECTORIES CLEANED
+-------------------
+- scripts/ (2 files)
+
+BACKUPS CREATED
+---------------
+- /Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/legacy_demos/demos/demo_centralized_db.py
+- /Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/duplicate_strategies/src/domain/services/trading/ma_crossover_unified.py
+- /Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/scripts_cleanup/scripts/cli.py
+- /Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/scripts_cleanup/scripts/main.py
+- /Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/duplicate_portfolios/src/domain/entities/portfolio/production_portfolio.py
+- /Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/duplicate_event_engines/src/infrastructure/adapters/clean_unified_engine.py
+
+ERRORS
+------
+- Failed to remove docs/development/archive/: [Errno 21] Is a directory: '/Users/apple/Downloads/AlgoTrading/docs/development/archive'
+
+CLEANUP LOG
+-----------
+- Removed demos/demo_centralized_db.py (backed up to /Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/legacy_demos/demos/demo_centralized_db.py)
+- Removed src/domain/services/trading/ma_crossover_unified.py (backed up to /Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/duplicate_strategies/src/domain/services/trading/ma_crossover_unified.py)
+- Removed /Users/apple/Downloads/AlgoTrading/scripts/cli.py (backed up to /Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/scripts_cleanup/scripts/cli.py)
+- Removed /Users/apple/Downloads/AlgoTrading/scripts/main.py (backed up to /Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/scripts_cleanup/scripts/main.py)
+- Removed src/domain/entities/portfolio/production_portfolio.py (backed up to /Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/duplicate_portfolios/src/domain/entities/portfolio/production_portfolio.py)
+- Removed src/infrastructure/adapters/clean_unified_engine.py (backed up to /Users/apple/Downloads/AlgoTrading/archive/cleanup_backup/duplicate_event_engines/src/infrastructure/adapters/clean_unified_engine.py)
+
+NEXT STEPS
+----------
+1. Verify all essential functionality still works
+2. Update imports that may reference removed files
+3. Run comprehensive test suite
+4. Proceed with SOLID principles compliance (Phase 3)

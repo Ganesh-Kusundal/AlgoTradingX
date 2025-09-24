@@ -1,0 +1,380 @@
+# 🏗️ AlgoTrading CI/CD Pipeline - Clean Architecture Enforcement
+# This workflow runs on every PR to ensure code quality and architectural compliance
+
+name: 🧪 CI/CD - Clean Architecture & Quality Gates
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  # 🎯 Architecture & Code Quality Validation
+  architecture-compliance:
+    name: 🏗️ Architecture & Code Quality
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+
+    - name: 🐍 Set up Python 3.9
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: 📦 Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install -e .[dev]
+
+    - name: 🔍 Architecture Structure Check
+      run: |
+        echo "🔍 Validating Clean Architecture structure..."
+        python3 -c "
+        import os
+
+        # Required directories for Clean Architecture
+        required_dirs = [
+            'src/app',
+            'src/core/ports',
+            'src/core/application',
+            'src/adapters',
+            'src/strategies',
+            'src/scanners',
+            'src/indicators',
+            'src/config',
+            'tests'
+        ]
+
+        missing_dirs = []
+        for directory in required_dirs:
+            if not os.path.exists(directory):
+                missing_dirs.append(directory)
+
+        if missing_dirs:
+            print(f'❌ Missing required directories: {missing_dirs}')
+            exit(1)
+        else:
+            print('✅ All required Clean Architecture directories present')
+        "
+
+    - name: 📁 File Organization Check
+      run: |
+        echo "�� Validating file organization..."
+        python3 -c "
+        import os
+        import re
+
+        # Check for code smells
+        code_smells = []
+
+        for root, dirs, files in os.walk('src'):
+            for file in files:
+                if file.endswith('.py'):
+                    filepath = os.path.join(root, file)
+
+                    # Check for generic naming
+                    filename = os.path.splitext(file)[0]
+                    generic_patterns = ['Manager', 'Handler', 'Service', 'Engine', 'System', 'Base', 'Abstract']
+                    if any(pattern in filename for pattern in generic_patterns):
+                        code_smells.append(f'Generic naming: {filepath}')
+
+                    # Check for speculative generality
+                    speculative_patterns = ['optimized', 'enhanced', 'improved', 'advanced', 'super', 'ultimate']
+                    filename_lower = filename.lower()
+                    if any(pattern in filename_lower for pattern in speculative_patterns):
+                        code_smells.append(f'Speculative naming: {filepath}')
+
+        if code_smells:
+            print(f'⚠️  Found {len(code_smells)} code smell(s):')
+            for smell in code_smells[:10]:  # Show first 10
+                print(f'   • {smell}')
+            if len(code_smells) > 10:
+                print(f'   ... and {len(code_smells) - 10} more')
+            exit(1)
+        else:
+            print('✅ No major code smells detected')
+        "
+
+    - name: 🔧 Ruff Linting
+      run: |
+        echo "🔧 Running ruff linter..."
+        ruff check src/ --output-format=github
+
+    - name: 🎨 Black Formatting
+      run: |
+        echo "🎨 Checking black formatting..."
+        black --check --diff src/
+
+    - name: 📝 Type Checking (mypy)
+      run: |
+        echo "📝 Running mypy type checker..."
+        mypy src/ --show-error-codes
+
+  # 🧪 Testing Pipeline
+  test-suite:
+    name: 🧪 Test Suite
+    runs-on: ubuntu-latest
+    needs: architecture-compliance
+
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+
+    - name: 🐍 Set up Python 3.9
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: 📦 Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install -e .[dev]
+
+    - name: 🧪 Unit Tests
+      run: |
+        echo "🧪 Running unit tests..."
+        pytest tests/unit/ -v --tb=short --cov=src --cov-report=term-missing --cov-report=xml
+
+    - name: 🔗 Integration Tests
+      run: |
+        echo "🔗 Running integration tests..."
+        pytest tests/integration/ -v --tb=short --cov=src --cov-report=term-missing --cov-report=xml --cov-append
+
+    - name: 📊 Coverage Report
+      run: |
+        echo "📊 Checking test coverage..."
+        coverage report --show-missing
+        coverage xml
+
+    - name: 📊 Upload Coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage.xml
+        fail_ci_if_error: false
+
+  # 🚀 Performance & Data Validation
+  performance-check:
+    name: ⚡ Performance & Data Validation
+    runs-on: ubuntu-latest
+    needs: test-suite
+
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+
+    - name: 🐍 Set up Python 3.9
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: 📦 Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: ⚡ DuckDB Performance Check
+      run: |
+        echo "⚡ Validating DuckDB performance patterns..."
+        python3 -c "
+        import os
+        import duckdb
+        import time
+
+        # Check for performance anti-patterns
+        performance_issues = []
+
+        for root, dirs, files in os.walk('src'):
+            for file in files:
+                if file.endswith('.py'):
+                    filepath = os.path.join(root, file)
+                    try:
+                        with open(filepath, 'r') as f:
+                            content = f.read()
+
+                        # Check for N+1 query patterns
+                        if 'for' in content and 'execute' in content and 'fetch' in content:
+                            performance_issues.append(f'Potential N+1 pattern: {filepath}')
+
+                        # Check for missing indexes
+                        if 'WHERE' in content and 'symbol' in content and 'ORDER BY' in content:
+                            if 'index' not in content.lower():
+                                performance_issues.append(f'Missing index optimization: {filepath}')
+
+                    except:
+                        pass
+
+        if performance_issues:
+            print(f'⚠️  Found {len(performance_issues)} performance concern(s):')
+            for issue in performance_issues[:5]:
+                print(f'   • {issue}')
+            if len(performance_issues) > 5:
+                print(f'   ... and {len(performance_issues) - 5} more')
+        else:
+            print('✅ No major performance anti-patterns detected')
+        "
+
+    - name: 🗄️ Data Layer Validation
+      run: |
+        echo "🗄️  Validating data layer integrity..."
+        python3 -c "
+        import os
+        import re
+
+        # Check for append-only data patterns
+        data_issues = []
+
+        for root, dirs, files in os.walk('src'):
+            for file in files:
+                if file.endswith('.py'):
+                    filepath = os.path.join(root, file)
+                    try:
+                        with open(filepath, 'r') as f:
+                            content = f.read()
+
+                        # Check for read-only DuckDB usage
+                        if 'duckdb.connect' in content and 'read_only' not in content:
+                            data_issues.append(f'Read-only not specified: {filepath}')
+
+                        # Check for proper Parquet handling
+                        if 'parquet' in content.lower() and 'append' in content.lower():
+                            data_issues.append(f'Append to Parquet detected: {filepath}')
+
+                    except:
+                        pass
+
+        if data_issues:
+            print(f'⚠️  Found {len(data_issues)} data layer concern(s):')
+            for issue in data_issues[:5]:
+                print(f'   • {issue}')
+            if len(data_issues) > 5:
+                print(f'   ... and {len(data_issues) - 5} more')
+        else:
+            print('✅ Data layer follows best practices')
+        "
+
+  # 🎯 Plugin System Validation
+  plugin-validation:
+    name: 🔧 Plugin System Validation
+    runs-on: ubuntu-latest
+    needs: test-suite
+
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+
+    - name: 🐍 Set up Python 3.9
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: 📦 Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: 🔌 Strategy Plugin Validation
+      run: |
+        echo "🔌 Validating strategy plugin system..."
+        python3 -c "
+        import os
+
+        # Check strategy registry
+        registry_file = 'src/strategies/registry.py'
+        if os.path.exists(registry_file):
+            with open(registry_file, 'r') as f:
+                content = f.read()
+
+            if 'Strategy' in content and 'register' in content:
+                print('✅ Strategy registry pattern implemented')
+            else:
+                print('❌ Strategy registry pattern missing')
+                exit(1)
+        else:
+            print('❌ Strategy registry file missing')
+            exit(1)
+        "
+
+    - name: 🔍 Scanner Plugin Validation
+      run: |
+        echo "🔍 Validating scanner plugin system..."
+        python3 -c "
+        import os
+
+        # Check scanner registry
+        scanner_init = 'src/scanners/__init__.py'
+        if os.path.exists(scanner_init):
+            with open(scanner_init, 'r') as f:
+                content = f.read()
+
+            if 'Scanner' in content and 'ScanResult' in content:
+                print('✅ Scanner registry pattern implemented')
+            else:
+                print('❌ Scanner registry pattern missing')
+                exit(1)
+        else:
+            print('❌ Scanner registry file missing')
+            exit(1)
+        "
+
+  # 🚀 Release Readiness Check
+  release-readiness:
+    name: 🚀 Release Readiness
+    runs-on: ubuntu-latest
+    needs: [architecture-compliance, test-suite, performance-check, plugin-validation]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+
+    - name: 🐍 Set up Python 3.9
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: 📦 Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install build twine
+
+    - name: 🔨 Build Package
+      run: |
+        echo "🔨 Building Python package..."
+        python -m build
+
+    - name: 📋 Package Validation
+      run: |
+        echo "📋 Validating package structure..."
+        python3 -c "
+        import os
+
+        # Check for required package files
+        required_files = [
+            'pyproject.toml',
+            'requirements.txt',
+            'README.md',
+            'LICENSE'
+        ]
+
+        missing_files = []
+        for file in required_files:
+            if not os.path.exists(file):
+                missing_files.append(file)
+
+        if missing_files:
+            print(f'❌ Missing package files: {missing_files}')
+            exit(1)
+        else:
+            print('✅ All required package files present')
+        "
+
+    - name: 🚀 Release Preparation
+      run: |
+        echo "🚀 Preparing release artifacts..."
+        echo "Package built successfully - ready for PyPI release" >&2

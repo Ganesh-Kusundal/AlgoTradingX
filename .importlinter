@@ -1,0 +1,10 @@
+[importlinter]
+root_package = src
+
+[importlinter:contract:no-infra-in-domain]
+source_modules = [
+    src.domain
+]
+forbidden_modules = [
+    src.infrastructure
+]

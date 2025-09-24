@@ -1,0 +1,574 @@
+{
+  "timestamp": "2025-09-23T12:59:49.794849",
+  "summary": {
+    "total_violations": 105,
+    "by_category": {
+      "clean_architecture": 0,
+      "ddd_compliance": 98,
+      "event_driven": 7,
+      "dependency_violations": 0
+    },
+    "severity_breakdown": {
+      "high": 6,
+      "medium": 99,
+      "low": 0
+    }
+  },
+  "violations": {
+    "clean_architecture": [],
+    "ddd_compliance": [
+      {
+        "type": "domain_purity_violation",
+        "file": "src/domain/services/market_data/scanner_app.py",
+        "infrastructure_imports": [
+          "src.infrastructure.database_manager"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "domain_purity_violation",
+        "file": "src/domain/services/market_data/scanner_base.py",
+        "infrastructure_imports": [
+          "src.infrastructure.database_manager"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "domain_purity_violation",
+        "file": "src/domain/services/market_data/scanner_registry.py",
+        "infrastructure_imports": [
+          "src.infrastructure.adapters.registry_manager"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "domain_purity_violation",
+        "file": "src/domain/services/market_data/volume_spike_scanner_hive.py",
+        "infrastructure_imports": [
+          "src.infrastructure.database_manager"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "domain_purity_violation",
+        "file": "src/domain/services/risk/risk_management.py",
+        "infrastructure_imports": [
+          "src.infrastructure.adapters.observability",
+          "src.infrastructure.adapters.registry_manager"
+        ],
+        "severity": "high"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/app/trading_app.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/app/live_app/main.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/app/dashboard_app/main.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/app/backtest_app/main.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/shared/events/domain_event.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/broker/simulated_broker_adapter.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/broker/simulated_broker_service.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/persistence/duckdb_portfolio_repository.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/persistence/duckdb_market_data_repository.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/external/email_notification_service.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/external/mock_market_data_service.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/data/clean_data_handler.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/data/traderv2_cache_adapter.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/data/hive_market_data_adapter.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/data/duckdb_adapter.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/presentation/cli_presenter.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/presentation/dashboard_presenter.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/presentation/backtest_presenter.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/adapters/presentation/clean_cli_adapter.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/application/ports/configuration_port.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/application/services/query_builder.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/application/services/event_driven_backtester.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/application/services/query_objects.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/application/services/market_data_service.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/application/services/live_strategy_integrator.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/application/services/backtest.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/application/services/history.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/application/services/components/event_processor.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/application/services/components/result_analyzer.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/application/services/components/market_simulator.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/database/data_handler.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/database/connection_factory.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/database/data_loader.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/database/duckdb_data_handler.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/configuration/file_configuration_adapter.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/configuration/environment_configuration_adapter.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/configuration/composite_configuration_adapter.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/adapters/configurationmanager.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/adapters/data_processor.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/adapters/backtest_clock.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/adapters/unified_engine.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/adapters/strategy_executor.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/adapters/registry_manager.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/adapters/engine_core.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/adapters/error_handling.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/adapters/snapshot_manager.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/adapters/unified_strategy_interface.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/adapters/unified_data_gateway.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/adapters/strategyexecutor.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/external/market_data_fetcher.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/external/market_data_streamer.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/events/event_engine.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/infrastructure/event_bus/in_memory_event_bus.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/exceptions.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/value_objects/market_data/market_data_point.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/value_objects/market_data/symbol.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/value_objects/market_data/timestamp.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/value_objects/trading/financial.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/value_objects/trading/date_range.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/repositories/repository.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/events/portfolio/simple_portfolio_events.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/events/portfolio/portfolio_events.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/events/trading/simple_trading_events.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/events/trading/trading_events.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/events/trading/domain_events.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/events/risk/simple_risk_events.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/events/risk/risk_events.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/market_data/scanner_contract.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/market_data/scanner_app.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/market_data/support_resistance_scanner.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/market_data/volume_spike_scanner.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/market_data/scanner_base.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/market_data/market_data_rules.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/market_data/scanner_service.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/market_data/scanner_registry.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/market_data/modernized_volume_spike_scanner.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/market_data/volume_spike_scanner_hive.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/market_data/modernized_support_resistance_scanner.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/portfolio/portfolio_service.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/trading/strategy_base.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/trading/order_service.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/trading/strategy_integration.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/trading/mean_reversion_strategy.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/trading/rsi_strategy.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/risk/risk_calculator.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/risk/risk_service.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/risk/risk_management.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/risk/risk.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/risk/cost_slippage_modeling.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/risk/risk_integration.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/services/risk/validation.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/entities/execution/order_state_machine.py",
+        "severity": "medium"
+      },
+      {
+        "type": "direct_entity_manipulation",
+        "file": "src/domain/entities/portfolio/portfolio.py",
+        "severity": "medium"
+      }
+    ],
+    "event_driven": [
+      {
+        "type": "improper_event_design",
+        "file": "src/domain/events/__init__.py",
+        "severity": "medium"
+      },
+      {
+        "type": "improper_event_design",
+        "file": "src/domain/events/market_data/__init__.py",
+        "severity": "medium"
+      },
+      {
+        "type": "improper_event_design",
+        "file": "src/domain/events/execution/__init__.py",
+        "severity": "medium"
+      },
+      {
+        "type": "improper_event_design",
+        "file": "src/domain/events/portfolio/__init__.py",
+        "severity": "medium"
+      },
+      {
+        "type": "improper_event_design",
+        "file": "src/domain/events/trading/__init__.py",
+        "severity": "medium"
+      },
+      {
+        "type": "improper_event_design",
+        "file": "src/domain/events/risk/__init__.py",
+        "severity": "medium"
+      },
+      {
+        "type": "multiple_event_bus_implementations",
+        "files": [
+          "src/application/ports/event_bus_port.py",
+          "src/infrastructure/event_bus/in_memory_event_bus.py"
+        ],
+        "severity": "high"
+      }
+    ],
+    "dependency_violations": []
+  },
+  "recommendations": [
+    "Improve DDD compliance - maintain domain purity and bounded contexts",
+    "Standardize event-driven architecture - implement proper event design"
+  ],
+  "compliance_score": 40.0
+}

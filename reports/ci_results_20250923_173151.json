@@ -1,0 +1,27 @@
+{
+  "timestamp": "2025-09-23T17:31:50.529363",
+  "categories": {
+    "unit": {
+      "status": "failed",
+      "return_code": 4,
+      "execution_time": 0.6999778747558594,
+      "stdout": "",
+      "stderr": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --timeout=300\n  inifile: /Users/apple/Downloads/AlgoTrading/pytest.ini\n  rootdir: /Users/apple/Downloads/AlgoTrading\n\n",
+      "tests_run": 0,
+      "tests_passed": 0,
+      "tests_failed": 0
+    }
+  },
+  "summary": {
+    "total_tests": 0,
+    "tests_passed": 0,
+    "tests_failed": 0,
+    "test_success_rate": 0,
+    "categories_passed": 0,
+    "total_categories": 1,
+    "category_success_rate": 0.0,
+    "overall_status": "failed"
+  },
+  "coverage": {},
+  "architecture_compliance": {}
+}

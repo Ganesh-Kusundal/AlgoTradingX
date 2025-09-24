@@ -1,0 +1,24 @@
+{
+  "timestamp": "2025-09-23T13:49:58.075773",
+  "stale_tests_removed": [
+    "tests/e2e/test_backtesting_e2e.py",
+    "tests/e2e/test_complete_workflow_e2e.py",
+    "tests/e2e/test_strategy_execution_e2e.py"
+  ],
+  "broken_imports_fixed": [
+    "src/application/services/event_driven_backtester.py",
+    "src/domain/services/trading/strategy_integration.py",
+    "src/application/services/live_strategy_integrator.py",
+    "src/application/services/simulator.py"
+  ],
+  "missing_tests_added": [
+    "tests/unit/test_interfaces.py",
+    "tests/integration/test_component_integration.py",
+    "tests/functional/test_functional_workflows.py",
+    "tests/performance/test_performance.py"
+  ],
+  "test_categories_created": [
+    "pytest.ini"
+  ],
+  "errors": []
+}

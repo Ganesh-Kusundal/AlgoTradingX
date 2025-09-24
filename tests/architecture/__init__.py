@@ -1,0 +1,1 @@
+# Package initialization for architecture tests
